@@ -9,8 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="OttoBlade — Precision pill-splitting for pharmacies">
 <meta property="og:description" content="Automated pill splitting for pharmacies, built on 30+ pharmacy interviews. Apply for a 4–6 week pilot.">
-<!-- TODO after deploying: replace with your real site URL, e.g. https://dividusrx.github.io/og-image.png -->
-<meta property="og:image" content="https://YOUR-SITE-URL/og-image.png">
+<meta property="og:image" content="https://thilloaag.github.io/Ottobade/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <title>OttoBlade — Precision pill-splitting for pharmacies</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,6 +61,7 @@ h1.hero-title{font:600 clamp(2.6rem,6vw,4.1rem)/1.04 var(--display);letter-spaci
 .recog-card svg{width:52px;height:52px;padding:13px;border-radius:50%;background:var(--amber);color:var(--navy);flex:none}
 .recog-card div{flex:1;min-width:240px}.recog-card b{font:600 1.1rem var(--display);display:block}.recog-card span{font-size:.92rem;color:var(--ink-soft)}
 .recog-card a{color:var(--blue);font-weight:600;white-space:nowrap;text-decoration:none}
+.back-card{margin-top:48px;padding:36px;border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow);border:1px solid var(--line)}.back-card h3{font:600 1.5rem var(--display);margin:0 0 8px}.back-card>p{color:var(--ink-soft);margin:0 0 26px;max-width:62ch;font-size:1rem}.bk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}.bk-opt{padding:24px;border:1.5px solid var(--line);border-radius:16px;background:var(--bg);display:flex;flex-direction:column;gap:12px}.bk-opt .bk-tag{font-size:.72rem;letter-spacing:.06em;font-weight:700;color:var(--ink-faint)}.bk-opt b{font:600 1.1rem var(--display)}.bk-opt p{margin:0;color:var(--ink-soft);font-size:.92rem}.bk-opt ol{margin:0;padding-left:20px;color:var(--ink-soft);font-size:.92rem}.bk-opt li{margin-bottom:4px}.bk-email{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bk-email code{font:600 .95rem var(--sans);padding:10px 14px;border-radius:10px;background:var(--blue-tint);color:var(--blue-deep);word-break:break-all}.bk-email .btn{padding:10px 18px;font-size:.85rem}.bk-note{font-size:.82rem;color:var(--ink-faint);margin:20px 0 0}
 section{padding:104px 0}section.tint{background:var(--bg-alt)}
 .kicker{display:inline-flex;align-items:center;gap:10px;padding:5px 14px;border-radius:999px;background:var(--blue-tint);color:var(--blue-deep);font-size:.8rem;font-weight:600;margin-bottom:18px}
 #view-home{counter-reset:sec}
@@ -389,6 +389,25 @@ fieldset{border:none;padding:0;margin:0 0 24px}legend{font-size:.88rem;font-weig
         </div>
         <p style="color:var(--ink-soft);font-size:.88rem;max-width:60ch;margin-top:26px;">Year 1 sensitivity: downside 142 units / -$20,000 net income · base case 248 units / $91,669 · upside 400 units / $186,000. Even in the downside case, $25,000 in startup capital reaches break-even by Year 2.</p>
         <div class="row" style="margin-top:28px;"><a class="btn btn-primary" href="#inquiry">Request our investor deck</a></div>
+        <div class="back-card" id="back-us">
+          <h3>Back OttoBlade with $1</h3>
+          <p>A symbolic gesture to show you believe in what we’re building and would be open to a conversation about investing. It is not an investment and does not give any equity or rights. It simply tells us you’re behind us.</p>
+          <div class="bk-grid">
+            <div class="bk-opt" id="bk-pp-opt" style="display:none;">
+              <span class="bk-tag">FASTEST</span>
+              <b>Pay online</b>
+              <p>Pay with your PayPal account in a couple of taps, on your phone or computer. Enter $1 as the amount.</p>
+              <a class="btn btn-primary" id="bk-paypal" href="#back-us" target="_blank" rel="noopener">Send $1 with PayPal</a>
+            </div>
+            <div class="bk-opt">
+              <span class="bk-tag">INTERAC E-TRANSFER</span>
+              <b>Send from your bank</b>
+              <ol><li>Open your banking app</li><li>Send an Interac e-Transfer of $1 to the address below</li><li>Add your name in the message so we can thank you</li></ol>
+              <div class="bk-email"><code id="bk-email"></code><button type="button" class="btn btn-ghost" id="bk-copy">Copy address</button></div>
+            </div>
+          </div>
+          <p class="bk-note">Thank you. Every dollar counts as a vote of confidence, and we’ll reach out to say thanks.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -564,6 +583,25 @@ fieldset{border:none;padding:0;margin:0 0 24px}legend{font-size:.88rem;font-weig
     window.addEventListener('hashchange', route);
     route();
   })();
+(function () {
+  var PAYPAL_URL = 'https://www.paypal.com/qrcodes/p2pqrc/VYQ2P3N2BYDPN';
+  var EMAIL = ['Thillo.aag', 'gmail.com'].join('@');
+  var em = document.getElementById('bk-email'), cp = document.getElementById('bk-copy');
+  var pp = document.getElementById('bk-paypal'), ppo = document.getElementById('bk-pp-opt');
+  if (!em || !cp) return;
+  em.textContent = EMAIL;
+  if (PAYPAL_URL && pp && ppo) { pp.href = PAYPAL_URL; ppo.style.display = ''; }
+  function done() { var t = cp.textContent; cp.textContent = 'Copied ✓'; setTimeout(function () { cp.textContent = 'Copy address'; }, 1800); }
+  function fallback() {
+    var ta = document.createElement('textarea'); ta.value = EMAIL; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  cp.addEventListener('click', function () {
+    try { navigator.clipboard.writeText(EMAIL).then(done, fallback); } catch (e) { fallback(); }
+  });
+})();
 </script>
 </body>
 </html>
